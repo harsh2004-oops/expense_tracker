@@ -14,8 +14,16 @@
 
         <!-- Month Selector -->
         <div class="bg-white rounded-xl shadow-lg p-6 mb-8 text-center">
-            <label for="month-select" class="block text-lg font-semibold text-gray-800 mb-2">Select Month:</label>
-            <input type="month" id="month-select" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="flex justify-center items-center space-x-4">
+                <div>
+                    <label for="start-date-select" class="block text-lg font-semibold text-gray-800 mb-2">Start Date:</label>
+                    <input type="date" id="start-date-select" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="end-date-select" class="block text-lg font-semibold text-gray-800 mb-2">End Date:</label>
+                    <input type="date" id="end-date-select" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
