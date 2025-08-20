@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Income Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Expense & Income Tracker</h1>
+
+        <!-- Month Selector -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8 text-center">
+            <label for="month-select" class="block text-lg font-semibold text-gray-800 mb-2">Select Month:</label>
+            <input type="month" id="month-select" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Income Section -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Add Income</h2>
+                <form id="income-form" class="space-y-4">
+                    <div>
+                        <label for="income-amount" class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                        <input type="number" id="income-amount" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="income-source" class="block text-sm font-medium text-gray-700 mb-1">Source</label>
+                        <input type="text" id="income-source" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 transition-colors duration-200">
+                        <i class="fas fa-plus mr-2"></i>Add Income
+                    </button>
+                </form>
+                <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">Income Records</h3>
+                <div id="income-list" class="space-y-3 max-h-60 overflow-y-auto"></div>
+            </div>
+
+            <!-- Expense Section -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Add Expense</h2>
+                <form id="expense-form" class="space-y-4">
+                    <div>
+                        <label for="expense-amount" class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                        <input type="number" id="expense-amount" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="expense-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <input type="text" id="expense-description" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="expense-category" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="expense-category" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="expense-date" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="expense-date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-red-500 text-white py-2 px-4 rounded-md hover:bg-red-600 transition-colors duration-200">
+                        <i class="fas fa-plus mr-2"></i>Add Expense
+                    </button>
+                </form>
+                <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">Expense Records</h3>
+                <div id="expense-list" class="space-y-3 max-h-60 overflow-y-auto"></div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mt-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Summary</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center mb-4">
+                <div>
+                    <p class="text-gray-600">Total Income</p>
+                    <p id="total-income" class="text-2xl font-bold text-green-600">$0.00</p>
+                </div>
+                <div>
+                    <p class="text-gray-600">Total Expense</p>
+                    <p id="total-expense" class="text-2xl font-bold text-red-600">$0.00</p>
+                </div>
+                <div>
+                    <p class="text-gray-600">Net Balance</p>
+                    <p id="net-balance" class="text-2xl font-bold text-blue-600">$0.00</p>
+                </div>
+            </div>
+
+            <!-- Monthly Budget Section -->
+            <div class="mt-8 pt-4 border-t border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Add New Category</h3>
+                <div class="flex space-x-2 mb-6">
+                    <input type="text" id="new-category-name" class="flex-grow px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Groceries">
+                    <button type="button" id="add-new-category-btn" class="bg-green-500 text-white py-2 px-4 rounded-md hover:bg-green-600 transition-colors duration-200">
+                        <i class="fas fa-plus mr-2"></i>Add Category
+                    </button>
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Set Category Budget</h3>
+                <form id="category-budget-form" class="space-y-4">
+                    <div>
+                        <label for="budget-category-select" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select id="budget-category-select" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="category-budget-amount" class="block text-sm font-medium text-gray-700 mb-1">Budget Amount</label>
+                        <input type="number" id="category-budget-amount" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-purple-500 text-white py-2 px-4 rounded-md hover:bg-purple-600 transition-colors duration-200">
+                        <i class="fas fa-dollar-sign mr-2"></i>Set Category Budget
+                    </button>
+                </form>
+
+                <h3 class="text-xl font-semibold text-gray-800 mt-8 mb-4">Category Budgets & Spending for <span id="current-category-budget-month"></span></h3>
+                <div id="category-budget-list" class="space-y-3">
+                    <!-- Category budgets and spending will be rendered here by script.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
